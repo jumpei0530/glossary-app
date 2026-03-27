@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アプリ＆AI 用語全集</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+  :root {
+    --black: #0d0d0d;
+    --white: #f8f7f4;
+    --mid: #555;
+    --light: #ccc;
+    --border: #d8d5d0;
+    --bg: #f2f1ee;
+    --card: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--black);
+    color: var(--white);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 260px; height: 260px;
+    border: 40px solid rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .header-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  header h1 span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    display: block;
+    margin-top: 10px;
+    letter-spacing: 0.05em;
+  }
+  .header-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* ── SEARCH ── */
+  .search-bar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--black);
+    outline: none;
+  }
+  .search-bar input:focus { border-color: var(--black); }
+  .search-bar input::placeholder { color: var(--light); }
+  .search-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--mid);
+    white-space: nowrap;
+  }
+
+  /* ── NAV ── */
+  nav.toc {
+    background: var(--card);
+    border-bottom: 2px solid var(--black);
+    padding: 0 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    overflow-x: auto;
+  }
+  nav.toc a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mid);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+  nav.toc a:hover { color: var(--black); border-bottom-color: var(--black); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 40px 100px;
+  }
+
+  /* ── CHAPTER ── */
+  .chapter {
+    margin-bottom: 64px;
+  }
+  .chapter-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--black);
+  }
+  .chapter-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .chapter-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--light);
+    margin-left: auto;
+  }
+
+  /* ── TERM GROUP ── */
+  .term-group {
+    margin-bottom: 28px;
+  }
+  .group-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--mid);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+
+  /* ── TERM CARD ── */
+  .term {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+  .term.has-visual {
+    grid-template-columns: 220px 1fr;
+  }
+  .term-visual {
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    min-height: 100px;
+  }
+  .term-visual svg { display: block; max-width: 100%; }
+  .term-body {
+    padding: 16px 20px;
+  }
+  .term-name-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .term-name {
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .term-en {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--mid);
+  }
+  .term-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--bg);
+    color: var(--mid);
+    border: 1px solid var(--border);
+    letter-spacing: 0.03em;
+  }
+  .term-badge.important {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+  .term-badge.caution {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+  .term-def {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.75;
+    margin-top: 4px;
+  }
+  .term-def strong { font-weight: 700; }
+  .term-example {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--mid);
+    background: var(--bg);
+    padding: 8px 12px;
+    border-radius: 4px;
+    line-height: 1.7;
+    border-left: 2px solid var(--border);
+  }
+  .term-related {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .related-tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--mid);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── EXAMPLE BOX ── */
+  .example-section {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+  .example-section strong {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 12px;
+  }
+  .example-section p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 6px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(255,255,255,0.2);
+    line-height: 1.7;
+  }
+
+  /* ── HIDDEN ── */
+  .term.hidden { display: none; }
+  .chapter.all-hidden { display: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    header { padding: 32px 20px 28px; }
+    header h1 { font-size: 24px; }
+    nav.toc { padding: 0 20px; }
+    main { padding: 28px 20px 80px; }
+    .search-bar { padding: 12px 20px; }
+    .term { grid-template-columns: 1fr; }
+    .term-visual { border-right: none; border-bottom: 1px solid var(--border); min-height: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">AIコンサル 統合リファレンス</div>
+  <h1>アプリ＆AI<br>用語全集
+    <span>UI PARTS + AI TERMS — JUMPEI EDITION</span>
+  </h1>
+  <p class="header-note">「ここを変えたい」「こういう仕組みを作りたい」と伝えるすべての言葉をまとめました。<br>スマホアプリの部品名・AI基礎用語・コンサル用語を一冊に統合。</p>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="用語を検索… 例：プロンプト、ボタン、API" oninput="filterTerms()">
+  <span class="search-count" id="searchCount"></span>
+</div>
+
+<nav class="toc">
+  <a href="#ui-screens">画面</a>
+  <a href="#ui-bars">バー・ヘッダー</a>
+  <a href="#ui-buttons">ボタン</a>
+  <a href="#ui-forms">入力</a>
+  <a href="#ui-nav">移動・切替</a>
+  <a href="#ui-notify">通知</a>
+  <a href="#ui-list">一覧・カード</a>
+  <a href="#ui-design">色・見た目</a>
+  <a href="#ai-core">AIの中身</a>
+  <a href="#ai-talk">やりとり</a>
+  <a href="#ai-build">作る・動かす</a>
+  <a href="#ai-agent">エージェント</a>
+  <a href="#ai-quality">品質・運用</a>
+  <a href="#ai-consult">コンサル用語</a>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     PART 1: UI パーツ
+══════════════════════════════════════ -->
+
+<!-- 画面 -->
+<section class="chapter" id="ui-screens">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 01</span>
+    <h2>画面（スクリーン）</h2>
+    <span class="chapter-count">5 terms</span>
+  </div>
+
+  <div class="term has-visual" data-terms="画面 スクリーン screen">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#f2f1ee"/>
+        <rect x="55" y="20" width="50" height="7" rx="3" fill="#d8d5d0"/>
+        <rect x="55" y="31" width="38" height="5" rx="2" fill="#e8e6e2"/>
+        <rect x="55" y="40" width="45" height="5" rx="2" fill="#e8e6e2"/>
+        <rect x="59" y="54" width="42" height="11" rx="5" fill="#0d0d0d"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">画面 / スクリーン</span>
+        <span class="term-en">Screen</span>
+      </div>
+      <div class="term-def">アプリで「1ページ分」のこと。「ログイン画面」「ホーム画面」「設定画面」のように、ひとまとまりの表示を指す。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="ログイン画面 login">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#fff"/>
+        <circle cx="80" cy="32" r="10" fill="#e8e6e2"/>
+        <rect x="55" y="47" width="50" height="8" rx="4" fill="#f2f1ee" stroke="#d8d5d0" stroke-width="1"/>
+        <rect x="55" y="58" width="50" height="8" rx="4" fill="#f2f1ee" stroke="#d8d5d0" stroke-width="1"/>
+        <rect x="59" y="71" width="42" height="9" rx="4" fill="#0d0d0d"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ログイン画面</span>
+      </div>
+      <div class="term-def">アプリを開いて最初に出る画面。名前やパスワード（PINなど）を入れて中に入る。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="モーダル ポップアップ modal popup 確認">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#f2f1ee"/>
+        <rect x="49" y="13" width="62" height="72" fill="rgba(0,0,0,0.45)"/>
+        <rect x="55" y="28" width="50" height="42" rx="6" fill="white"/>
+        <rect x="61" y="35" width="30" height="5" rx="2" fill="#d8d5d0"/>
+        <rect x="61" y="44" width="38" height="4" rx="2" fill="#e8e6e2"/>
+        <rect x="61" y="51" width="38" height="4" rx="2" fill="#e8e6e2"/>
+        <rect x="61" y="61" width="14" height="6" rx="3" fill="#0d0d0d"/>
+        <rect x="78" y="61" width="14" height="6" rx="3" fill="#e8e6e2"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">モーダル</span>
+        <span class="term-badge">別名：ポップアップ</span>
+      </div>
+      <div class="term-def">今の画面の上に重なって出てくる小さな確認画面。「本当に削除しますか？ OK / キャンセル」など。背景をタップすると閉じることが多い。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="オーバーレイ overlay 半透明">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#f2f1ee"/>
+        <rect x="49" y="50" width="62" height="35" rx="0" fill="white" stroke="#d8d5d0" stroke-width="1"/>
+        <rect x="55" y="57" width="45" height="5" rx="2" fill="#d8d5d0"/>
+        <rect x="55" y="66" width="38" height="4" rx="2" fill="#e8e6e2"/>
+        <rect x="55" y="74" width="42" height="7" rx="3" fill="#0d0d0d"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">オーバーレイ</span>
+        <span class="term-badge">別名：ボトムシート</span>
+      </div>
+      <div class="term-def">画面の上に被さって表示されるUI。モーダルより大きく、画面下から出てくるタイプ（ボトムシート）もある。設定・詳細表示などに使う。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="完了画面 サンクス 提出完了">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#0d0d0d"/>
+        <circle cx="80" cy="38" r="12" fill="rgba(255,255,255,0.1)"/>
+        <text x="80" y="44" font-size="14" text-anchor="middle" fill="white">✓</text>
+        <rect x="57" y="57" width="46" height="5" rx="2" fill="rgba(255,255,255,0.3)"/>
+        <rect x="62" y="65" width="36" height="4" rx="2" fill="rgba(255,255,255,0.15)"/>
+        <rect x="60" y="74" width="40" height="8" rx="4" fill="rgba(255,255,255,0.15)"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">完了画面</span>
+        <span class="term-badge">別名：サンクスページ</span>
+      </div>
+      <div class="term-def">操作が完了した後に全画面で表示される画面。✓ マークや「提出完了！」などで、ちゃんと送れたことを伝える。</div>
+    </div>
+  </div>
+</section>
+
+<!-- バー -->
+<section class="chapter" id="ui-bars">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 02</span>
+    <h2>バー・ヘッダー</h2>
+    <span class="chapter-count">4 terms</span>
+  </div>
+
+  <div class="term has-visual" data-terms="ヘッダー 上部バー header トップナビ">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#f2f1ee"/>
+        <rect x="49" y="13" width="62" height="15" fill="#0d0d0d"/>
+        <rect x="53" y="18" width="28" height="4" rx="2" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="103" cy="20" r="3" fill="rgba(255,255,255,0.4)"/>
+        <rect x="53" y="34" width="55" height="5" rx="2" fill="#d8d5d0"/>
+        <rect x="53" y="43" width="42" height="5" rx="2" fill="#e8e6e2"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+        <text x="80" y="11" font-size="6" fill="rgba(255,255,255,0.5)" text-anchor="middle">▲ ヘッダー</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ヘッダー</span>
+        <span class="term-badge">別名：上部バー・トップナビ</span>
+      </div>
+      <div class="term-def">画面の一番上に固定されているバー。アプリ名・戻るボタン・設定ボタンなどが並ぶ。スクロールしても動かない。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="タブバー フッター 下部 メニュー">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#f2f1ee"/>
+        <rect x="49" y="69" width="62" height="16" fill="white" stroke="#d8d5d0" stroke-width="0.5"/>
+        <text x="62" y="80" font-size="9" fill="#555">🏠</text>
+        <text x="77" y="80" font-size="9" fill="#555">📋</text>
+        <text x="92" y="80" font-size="9" fill="#0d0d0d">👤</text>
+        <rect x="91" y="70" width="8" height="2" rx="1" fill="#0d0d0d"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">タブバー</span>
+        <span class="term-badge">別名：フッター・下部メニュー</span>
+      </div>
+      <div class="term-def">画面の一番下に固定された切り替えボタンの列。「ホーム・一覧・マイページ」など主要画面へのショートカット。LINEやInstagramと同じ仕組み。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="バナー 帯 お知らせ 状態">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#f2f1ee"/>
+        <rect x="49" y="13" width="62" height="12" fill="#0d0d0d"/>
+        <rect x="49" y="25" width="62" height="13" fill="#f0ece0"/>
+        <text x="53" y="35" font-size="8" fill="#555">⚠ 締切まであと2日</text>
+        <rect x="53" y="44" width="55" height="5" rx="2" fill="#d8d5d0"/>
+        <rect x="53" y="53" width="42" height="5" rx="2" fill="#e8e6e2"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">バナー</span>
+        <span class="term-badge">別名：帯・お知らせ枠</span>
+      </div>
+      <div class="term-def">画面の上部に横長に表示される色付きの帯。「締切が近いです」「提出完了」などの状態をアイコンとテキストで伝える。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="スライドメニュー ハンバーガー ≡">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#f2f1ee"/>
+        <rect x="49" y="13" width="62" height="12" fill="#0d0d0d"/>
+        <text x="53" y="22" font-size="10" fill="white">≡</text>
+        <rect x="49" y="25" width="46" height="60" fill="white" stroke="#d8d5d0" stroke-width="0.5"/>
+        <rect x="53" y="31" width="38" height="6" rx="2" fill="#f2f1ee"/>
+        <rect x="53" y="41" width="38" height="6" rx="2" fill="#f2f1ee"/>
+        <rect x="53" y="51" width="38" height="6" rx="2" fill="#f2f1ee"/>
+        <rect x="53" y="61" width="38" height="6" rx="2" fill="#f2f1ee"/>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">スライドメニュー</span>
+        <span class="term-badge">別名：ハンバーガーメニュー</span>
+      </div>
+      <div class="term-def">≡ アイコンをタップすると横からスライドして出てくるメニュー。画面に収まりきらない項目をまとめるのに使う。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ボタン -->
+<section class="chapter" id="ui-buttons">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 03</span>
+    <h2>ボタン</h2>
+    <span class="chapter-count">5 terms</span>
+  </div>
+
+  <div class="term has-visual" data-terms="ボタン メインボタン 主要 塗りつぶし">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <rect x="16" y="20" width="58" height="22" rx="11" fill="#0d0d0d"/>
+        <text x="45" y="35" font-size="9" fill="white" text-anchor="middle" font-family="sans-serif">提出する →</text>
+        <text x="45" y="55" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">メインボタン</text>
+        <rect x="86" y="20" width="58" height="22" rx="11" fill="white" stroke="#0d0d0d" stroke-width="1.5"/>
+        <text x="115" y="35" font-size="9" fill="#0d0d0d" text-anchor="middle" font-family="sans-serif">一時保存</text>
+        <text x="115" y="55" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">サブボタン</text>
+        <rect x="30" y="65" width="100" height="20" rx="10" fill="#e0e0e0"/>
+        <text x="80" y="79" font-size="8" fill="#aaa" text-anchor="middle" font-family="sans-serif">グレーアウト（押せない）</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">ボタン（各種）</span></div>
+      <div class="term-def">
+        <strong>メインボタン：</strong>最も重要な操作（黒塗りつぶし）<br>
+        <strong>サブボタン：</strong>補助的な操作（枠線のみ）<br>
+        <strong>グレーアウト：</strong>今は押せない状態（薄いグレー）
+      </div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="アイコンボタン アイコン 設定 閉じる 戻る">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <circle cx="36" cy="42" r="16" fill="#0d0d0d"/>
+        <text x="36" y="47" font-size="13" text-anchor="middle" fill="white">⚙</text>
+        <text x="36" y="68" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">設定</text>
+        <circle cx="80" cy="42" r="16" fill="#0d0d0d"/>
+        <text x="80" y="47" font-size="13" text-anchor="middle" fill="white">✕</text>
+        <text x="80" y="68" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">閉じる</text>
+        <circle cx="124" cy="42" r="16" fill="#e8e6e2"/>
+        <text x="124" y="47" font-size="13" text-anchor="middle" fill="#0d0d0d">←</text>
+        <text x="124" y="68" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">戻る</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">アイコンボタン</span></div>
+      <div class="term-def">絵（アイコン）だけのボタン。⚙ 設定・✕ 閉じる・← 戻る など。文字を書くスペースがないヘッダーなどでよく使われる。</div>
+    </div>
+  </div>
+
+  <div class="term data-terms="テキストリンク リンク 移動">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">テキストリンク</span></div>
+      <div class="term-def">文字をタップすると別の画面に移動したり操作できるもの。「パスワードをお忘れの方はこちら」など。下線付きの文字で表示されることが多い。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ログアウトボタン ログアウト サインアウト">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">ログアウトボタン</span></div>
+      <div class="term-def">アカウントからサインアウトして、ログイン画面に戻るボタン。ヘッダーの右端やメニュー内に配置されることが多い。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="月送りボタン 矢印 前後 ‹ ›">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">月送りボタン</span><span class="term-badge">別名：矢印ボタン</span></div>
+      <div class="term-def">‹ › の矢印で前後に切り替えるボタン。月・週・ページの移動に使う。カレンダーや期間選択でよく見る。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 入力 -->
+<section class="chapter" id="ui-forms">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 04</span>
+    <h2>入力まわり</h2>
+    <span class="chapter-count">9 terms</span>
+  </div>
+
+  <div class="term has-visual" data-terms="テキストボックス 入力欄 テキストエリア 備考欄">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <text x="12" y="22" font-size="8" fill="#888" font-family="sans-serif">名前</text>
+        <rect x="12" y="25" width="136" height="20" rx="4" fill="white" stroke="#0d0d0d" stroke-width="1.5"/>
+        <text x="20" y="38" font-size="9" fill="#0d0d0d" font-family="sans-serif">田中 純平</text>
+        <text x="12" y="58" font-size="8" fill="#888" font-family="sans-serif">備考（テキストエリア）</text>
+        <rect x="12" y="61" width="136" height="30" rx="4" fill="white" stroke="#ccc" stroke-width="1"/>
+        <text x="20" y="74" font-size="8" fill="#bbb" font-family="sans-serif">自由に書けます…</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">テキストボックス / テキストエリア</span>
+      </div>
+      <div class="term-def">
+        <strong>テキストボックス：</strong>1行の文字入力欄（名前・メールなど）<br>
+        <strong>テキストエリア：</strong>複数行書ける大きめの入力欄（備考・メモなど）
+      </div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="チェックボックス 複数選択 チェック">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <rect x="12" y="16" width="12" height="12" rx="2" fill="white" stroke="#ccc" stroke-width="1.5"/>
+        <text x="30" y="26" font-size="10" fill="#0d0d0d" font-family="sans-serif">月曜</text>
+        <rect x="12" y="34" width="12" height="12" rx="2" fill="#0d0d0d"/>
+        <text x="17" y="44" font-size="8" fill="white" font-family="sans-serif">✓</text>
+        <text x="30" y="44" font-size="10" fill="#0d0d0d" font-family="sans-serif">火曜（選択済）</text>
+        <rect x="12" y="52" width="12" height="12" rx="2" fill="white" stroke="#ccc" stroke-width="1.5"/>
+        <text x="30" y="62" font-size="10" fill="#0d0d0d" font-family="sans-serif">水曜</text>
+        <text x="12" y="85" font-size="8" fill="#888" font-family="sans-serif">複数選択できる</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">チェックボックス</span></div>
+      <div class="term-def">□ をタップして ✓ にする、複数選択できるパーツ。「希望の曜日を選んでください」など、いくつでも選べる場面に使う。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="ラジオボタン 1つ 単一選択">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <circle cx="20" cy="22" r="7" fill="white" stroke="#ccc" stroke-width="1.5"/>
+        <text x="34" y="26" font-size="10" fill="#0d0d0d" font-family="sans-serif">男性</text>
+        <circle cx="20" cy="46" r="7" fill="white" stroke="#0d0d0d" stroke-width="2"/>
+        <circle cx="20" cy="46" r="3" fill="#0d0d0d"/>
+        <text x="34" y="50" font-size="10" fill="#0d0d0d" font-family="sans-serif">女性（選択済）</text>
+        <circle cx="20" cy="70" r="7" fill="white" stroke="#ccc" stroke-width="1.5"/>
+        <text x="34" y="74" font-size="10" fill="#0d0d0d" font-family="sans-serif">その他</text>
+        <text x="80" y="90" font-size="7" fill="#888" text-anchor="middle" font-family="sans-serif">1つだけ選択</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">ラジオボタン</span></div>
+      <div class="term-def">選択肢の中から1つだけ選ぶパーツ。「性別：男 / 女 / その他」「雇用形態：バイト / 社員」など、どれか1つしか選べない場面に使う。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="トグルスイッチ ON OFF スイッチ">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <rect x="12" y="22" width="44" height="22" rx="11" fill="#ddd"/>
+        <circle cx="23" cy="33" r="9" fill="white"/>
+        <text x="68" y="37" font-size="9" fill="#888" font-family="sans-serif">OFF</text>
+        <rect x="12" y="56" width="44" height="22" rx="11" fill="#0d0d0d"/>
+        <circle cx="45" cy="67" r="9" fill="white"/>
+        <text x="68" y="71" font-size="9" fill="#0d0d0d" font-family="sans-serif">ON</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">トグルスイッチ</span><span class="term-badge">別名：ON/OFFスイッチ</span></div>
+      <div class="term-def">スイッチのようにON/OFFを切り替えるパーツ。通知のON/OFFや機能の有効化に使う。スマホの設定画面でよく見る形。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="プルダウン セレクト 選択肢">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <rect x="12" y="30" width="136" height="22" rx="4" fill="white" stroke="#ccc" stroke-width="1.5"/>
+        <text x="20" y="45" font-size="9" fill="#0d0d0d" font-family="sans-serif">東京都</text>
+        <text x="136" y="45" font-size="10" fill="#888" text-anchor="middle" font-family="sans-serif">▼</text>
+        <rect x="12" y="53" width="136" height="40" rx="4" fill="white" stroke="#ccc" stroke-width="1"/>
+        <rect x="12" y="53" width="136" height="13" fill="#f2f1ee"/>
+        <text x="20" y="63" font-size="8" fill="#0d0d0d" font-family="sans-serif">東京都</text>
+        <text x="20" y="75" font-size="8" fill="#888" font-family="sans-serif">大阪府</text>
+        <text x="20" y="86" font-size="8" fill="#888" font-family="sans-serif">福岡県</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">プルダウン</span><span class="term-badge">別名：セレクトボックス</span></div>
+      <div class="term-def">タップすると選択肢のリストが出てくるパーツ。「都道府県を選ぶ」「人数を選ぶ」などに使う。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="テンキー 数字キーボード PIN 暗証番号">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">テンキー</span><span class="term-badge">別名：数字キーボード</span></div>
+      <div class="term-def">0〜9の数字が並んだ入力キー。PINコード・金額など数字だけを入力するときに使う。スマホのロック画面と同じ見た目。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="日付ピッカー カレンダー 日付選択">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">日付ピッカー</span><span class="term-badge">別名：日付選択</span></div>
+      <div class="term-def">カレンダーや上下スクロールで日付を選べるパーツ。予約日・生年月日の入力などに使う。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="時間ピッカー タイムピッカー 時間選択 時短">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">タイムピッカー</span><span class="term-badge">別名：時間選択</span></div>
+      <div class="term-def">時間・分を選べるパーツ。「何時から何時まで働けますか？」のような入力に使う。時短（△）選択時に出てくることが多い。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="期間セレクター 前半 後半 月切替">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">期間セレクター / 期間タブ</span></div>
+      <div class="term-def">月の切り替え（‹ ›）と「前半 1〜15日 / 後半 16〜末日」の期間タブを含むエリア。シフト提出フォームなどで使う。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 移動・切り替え -->
+<section class="chapter" id="ui-nav">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 05</span>
+    <h2>移動・切り替え</h2>
+    <span class="chapter-count">3 terms</span>
+  </div>
+
+  <div class="term has-visual" data-terms="タブ 切り替え 確定シフト シフト提出">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <rect x="12" y="30" width="136" height="28" rx="6" fill="white" stroke="#d8d5d0" stroke-width="1"/>
+        <rect x="14" y="32" width="62" height="24" rx="5" fill="#0d0d0d"/>
+        <text x="45" y="48" font-size="8" fill="white" text-anchor="middle" font-family="sans-serif">確定シフト</text>
+        <text x="112" y="48" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">シフト提出</text>
+        <circle cx="140" cy="32" r="6" fill="#0d0d0d"/>
+        <text x="140" y="36" font-size="7" fill="white" text-anchor="middle" font-family="sans-serif">!</text>
+        <text x="80" y="78" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">黒＝選択中　赤丸＝バッジ</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">タブ</span></div>
+      <div class="term-def">同じ画面の中でコンテンツを切り替えるボタン。選んでいるタブに色がつく。赤い丸（バッジ）で未読・未対応を示すことも多い。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="戻るボタン バックボタン 前の画面">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">戻るボタン</span><span class="term-badge">別名：バックボタン</span></div>
+      <div class="term-def">前の画面に戻るための ← ボタン。ヘッダーの左端にあることが多い。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="凡例 レジェンド ○ △ × 出勤可">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">凡例（レジェンド）</span></div>
+      <div class="term-def">○出勤可 / △時短可 / ×出勤不可 の意味を示す色付きバッジの行。カレンダー上部などに置いて、記号の意味を説明する。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 通知 -->
+<section class="chapter" id="ui-notify">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 06</span>
+    <h2>お知らせ・通知</h2>
+    <span class="chapter-count">4 terms</span>
+  </div>
+
+  <div class="term has-visual" data-terms="トースト 一時通知 保存しました">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect x="45" y="4" width="70" height="92" rx="8" fill="#0d0d0d"/>
+        <rect x="49" y="13" width="62" height="72" fill="#f2f1ee"/>
+        <rect x="53" y="22" width="55" height="5" rx="2" fill="#d8d5d0"/>
+        <rect x="53" y="31" width="42" height="5" rx="2" fill="#e8e6e2"/>
+        <rect x="51" y="73" width="58" height="10" rx="5" fill="#0d0d0d"/>
+        <text x="80" y="81" font-size="7" fill="white" text-anchor="middle" font-family="sans-serif">✓ 保存しました</text>
+        <text x="80" y="68" font-size="7" fill="#888" text-anchor="middle" font-family="sans-serif">↑ トースト</text>
+        <rect x="70" y="92" width="20" height="3" rx="2" fill="#555"/>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">トースト</span><span class="term-badge">別名：一時通知</span></div>
+      <div class="term-def">画面の下からふわっと出てきて、数秒で自動的に消える小さなお知らせ。「✓ 保存しました」「送信完了」などの軽い通知に使う。</div>
+    </div>
+  </div>
+
+  <div class="term has-visual" data-terms="バッジ 丸印 件数 未読 未提出">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <rect x="16" y="25" width="40" height="40" rx="8" fill="#0d0d0d"/>
+        <text x="36" y="51" font-size="18" text-anchor="middle" fill="white">✉</text>
+        <circle cx="54" cy="27" r="9" fill="#0d0d0d" stroke="#f8f7f4" stroke-width="2"/>
+        <text x="54" y="31" font-size="8" fill="white" text-anchor="middle" font-family="sans-serif">12</text>
+        <rect x="76" y="35" width="72" height="20" rx="6" fill="white" stroke="#d8d5d0" stroke-width="1"/>
+        <text x="100" y="48" font-size="8" fill="#888" font-family="sans-serif">シフト提出</text>
+        <circle cx="142" cy="34" r="6" fill="#0d0d0d" stroke="#f8f7f4" stroke-width="2"/>
+        <text x="142" y="38" font-size="8" fill="white" text-anchor="middle" font-family="sans-serif">!</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">バッジ</span><span class="term-badge">別名：丸印・件数表示</span></div>
+      <div class="term-def">アイコンやタブの右上に表示される小さな丸。「未読が12件ある」「対応が必要」などを示す。LINEの未読件数と同じ仕組み。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ダイアログ 確認 削除 OK キャンセル">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">ダイアログ</span><span class="term-badge">別名：確認ポップアップ</span></div>
+      <div class="term-def">「本当に削除しますか？ OK / キャンセル」のような確認を求めるポップアップ。重要な操作の前に必ず出す。モーダルの一種。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ステータスバッジ 状態ラベル 確認中 確定 却下">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">ステータスバッジ</span><span class="term-badge">別名：状態ラベル</span></div>
+      <div class="term-def">「確認中 / 確定 / 却下 / 提出済 / 未提出」のように、現在の状態を色付きのラベルで示すもの。カードの右上などに表示される。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 一覧・カード -->
+<section class="chapter" id="ui-list">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 07</span>
+    <h2>一覧・カード</h2>
+    <span class="chapter-count">7 terms</span>
+  </div>
+
+  <div class="term has-visual" data-terms="カード アバター アクションボタン">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <rect x="8" y="10" width="144" height="80" rx="8" fill="white" stroke="#d8d5d0" stroke-width="1"/>
+        <circle cx="28" cy="32" r="13" fill="#0d0d0d"/>
+        <text x="28" y="37" font-size="11" fill="white" text-anchor="middle" font-family="sans-serif">田</text>
+        <text x="50" y="27" font-size="10" fill="#0d0d0d" font-family="sans-serif" font-weight="bold">田中 純平</text>
+        <rect x="116" y="18" width="28" height="12" rx="6" fill="#e8e6e2"/>
+        <text x="130" y="27" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">確認中</text>
+        <text x="50" y="40" font-size="7" fill="#888" font-family="sans-serif">提出日：4月2日</text>
+        <rect x="16" y="55" width="16" height="8" rx="3" fill="#e8e6e2"/><text x="24" y="62" font-size="6" fill="#555" text-anchor="middle">1○</text>
+        <rect x="36" y="55" width="16" height="8" rx="3" fill="#e8e6e2"/><text x="44" y="62" font-size="6" fill="#555" text-anchor="middle">2○</text>
+        <rect x="56" y="55" width="16" height="8" rx="3" fill="#f0ece0"/><text x="64" y="62" font-size="6" fill="#888" text-anchor="middle">3△</text>
+        <rect x="14" y="72" width="28" height="10" rx="4" fill="#0d0d0d"/>
+        <text x="28" y="80" font-size="7" fill="white" text-anchor="middle" font-family="sans-serif">✓ 確定</text>
+        <rect x="46" y="72" width="28" height="10" rx="4" fill="#f2f1ee" stroke="#ccc" stroke-width="1"/>
+        <text x="60" y="80" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">✕ 却下</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">カード</span></div>
+      <div class="term-def">情報をひとまとめにした四角い枠。名前・日付・状態・操作ボタンなどをセットで見せる。一覧画面に並べることが多い。<br>
+        <strong>アバター：</strong>名前の頭文字が入った丸いアイコン<br>
+        <strong>アクションボタン：</strong>確定・却下・戻すなどの操作ボタン
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="リスト 一覧 縦並び">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">リスト</span><span class="term-badge">別名：一覧</span></div>
+      <div class="term-def">複数の項目を縦に並べたシンプルな表示。カードより情報量が少ない。スタッフ名の一覧など。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="グリッド 格子 縦横 スタッフグリッド">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">グリッド</span><span class="term-badge">別名：格子状表示</span></div>
+      <div class="term-def">縦横に整列して並んだ表示。スタッフの名前カード（スタッフグリッド）やカレンダーの日付マスなど。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="チップ タグ 候補者 選択">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">チップ</span><span class="term-badge">別名：タグ</span></div>
+      <div class="term-def">小さな丸みのある短い文字ラベル。「田中さん」「出勤可」のようにタップして選んだり、状態を示したりする。選択すると色が変わる。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="アコーディオン 折りたたみ 開閉 スタッフセクション">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">アコーディオン</span><span class="term-badge">別名：折りたたみ</span></div>
+      <div class="term-def">タップするたびに開いたり閉じたりするセクション。詳細を普段は隠しておきたいときに使う。管理画面のスタッフ一覧など。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="カレンダー 日付セル 日付マーク">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">カレンダー / 日付セル</span></div>
+      <div class="term-def">
+        <strong>提出カレンダー：</strong>日付をタップして ○ / △ / × を入力するグリッド<br>
+        <strong>確定カレンダー：</strong>確定・発表済みのシフトを表示するカレンダー<br>
+        <strong>日付セル：</strong>カレンダー内の1日分のマス。タップすると状態が切り替わる
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="一括ボタン 全部○ 全部× リセット">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">一括ボタン</span></div>
+      <div class="term-def">「全部○」「全部△」「全部×」「リセット」の4つ。提出カレンダーの全日程をまとめて設定するボタン。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 色・見た目 -->
+<section class="chapter" id="ui-design">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 08</span>
+    <h2>色・見た目</h2>
+    <span class="chapter-count">6 terms</span>
+  </div>
+
+  <div class="term has-visual" data-terms="ok色 tri色 ng色 muted surface border CSS変数">
+    <div class="term-visual">
+      <svg width="160" height="100" viewBox="0 0 160 100">
+        <rect width="160" height="100" fill="#f8f7f4"/>
+        <rect x="8" y="16" width="30" height="30" rx="4" fill="#4be8a0"/>
+        <text x="23" y="57" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">ok色</text>
+        <text x="23" y="65" font-size="6" fill="#888" text-anchor="middle" font-family="sans-serif">出勤可・成功</text>
+        <rect x="45" y="16" width="30" height="30" rx="4" fill="#e8b84b"/>
+        <text x="60" y="57" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">tri色</text>
+        <text x="60" y="65" font-size="6" fill="#888" text-anchor="middle" font-family="sans-serif">時短・アクセント</text>
+        <rect x="82" y="16" width="30" height="30" rx="4" fill="#e84b4b"/>
+        <text x="97" y="57" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">ng色</text>
+        <text x="97" y="65" font-size="6" fill="#888" text-anchor="middle" font-family="sans-serif">出勤不可・エラー</text>
+        <rect x="119" y="16" width="30" height="30" rx="4" fill="#777"/>
+        <text x="134" y="57" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">muted</text>
+        <text x="134" y="65" font-size="6" fill="#888" text-anchor="middle" font-family="sans-serif">補足・非アクティブ</text>
+      </svg>
+    </div>
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">カラー変数（芦田商店アプリ固有）</span></div>
+      <div class="term-def">
+        <strong>ok色（--ok）：</strong>緑 #4be8a0 — 出勤可・確定・成功<br>
+        <strong>tri色（--tri）：</strong>黄 #e8b84b — 時短・アクセント・ロゴ<br>
+        <strong>ng色（--ng）：</strong>赤 #e84b4b — 出勤不可・却下・エラー<br>
+        <strong>muted（--muted）：</strong>グレー #777 — 補足テキスト・非アクティブ<br>
+        <strong>surface（--surface）：</strong>カード・パネルの背景色<br>
+        <strong>border（--border）：</strong>区切り線・枠線
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="グレーアウト 非活性 押せない">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">グレーアウト</span><span class="term-badge">別名：非活性</span></div>
+      <div class="term-def">今は押せないボタンや使えない機能が、薄いグレーで表示されている状態。「まだ操作できません」を示す。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="テーマカラー メインカラー ブランドカラー">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">テーマカラー</span><span class="term-badge">別名：メインカラー</span></div>
+      <div class="term-def">アプリ全体で一番目立つ色。ブランドの色やメインボタンの色に使われる。設定オーバーレイから変更できる。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="アクセントカラー 差し色">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">アクセントカラー</span></div>
+      <div class="term-def">メインカラーとは別に、注目させたい部分に使う差し色。「ここを押して！」と示すために使う。tri色（黄）がこれにあたる。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ダークモード ライトモード 背景">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">ダークモード / ライトモード</span></div>
+      <div class="term-def">
+        <strong>ライトモード：</strong>白背景の通常表示<br>
+        <strong>ダークモード：</strong>黒・濃いグレーの背景表示。夜や暗い場所で目に優しい。設定オーバーレイで切り替え可能。
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="設定オーバーレイ 設定ボタン ⚙">
+    <div class="term-body">
+      <div class="term-name-row"><span class="term-name">設定オーバーレイ</span></div>
+      <div class="term-def">⚙ ボタンをタップして開く設定画面。テーマカラー・背景カラーを変更できる。下からスライドして出てくる。</div>
+    </div>
+  </div>
+
+  <div class="example-section">
+    <strong>UIの伝え方 例文</strong>
+    <p>「提出ボタンの色をtri色からok色に変えたい」</p>
+    <p>「完了したとき、トーストじゃなくて完了画面を全画面で出したい」</p>
+    <p>「スタッフグリッドのスタッフカードに、提出状況のステータスバッジを付けたい」</p>
+    <p>「管理画面の確定日カードの候補者チップに時間も表示してほしい」</p>
+    <p>「提出期間前はシフト提出タブのボタンをグレーアウトにしてほしい」</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PART 2: AI 用語
+══════════════════════════════════════ -->
+
+<!-- AIの中身 -->
+<section class="chapter" id="ai-core">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 09</span>
+    <h2>AIの中身を理解する言葉</h2>
+    <span class="chapter-count">7 terms</span>
+  </div>
+
+  <div class="term" data-terms="LLM 大規模言語モデル ChatGPT Claude Gemini">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">LLM</span>
+        <span class="term-en">Large Language Model</span>
+        <span class="term-badge important">基礎</span>
+      </div>
+      <div class="term-def">大規模言語モデル。ChatGPT・Claude・Geminiなどの「頭脳」の部分。インターネット上の膨大なテキストを学習して、次に来る言葉を予測することで文章を生成する仕組み。</div>
+      <div class="term-example">たとえ話：「すごく賢い予測変換」。スマホの予測変換が「こんにちは」の次に「！」を出すように、LLMは何万もの言葉を繋げて文章を作る。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="モデル AIモデル Haiku Sonnet Opus GPT">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">モデル / AIモデル</span>
+        <span class="term-badge important">基礎</span>
+      </div>
+      <div class="term-def">学習済みAIの「本体」のこと。同じ会社でも性能・用途が違う複数のモデルが存在する。速くて安いモデル（軽作業向け）と賢くて高いモデル（複雑な思考向け）がある。</div>
+      <div class="term-example">Claude：Haiku（速い・安い）→ Sonnet（バランス型）→ Opus（最高性能）<br>ChatGPT：GPT-4o mini（速い）→ GPT-4o（標準）→ o1, o3（推論特化）</div>
+      <div class="term-related">
+        <span class="related-tag">→ LLM</span><span class="related-tag">→ データ</span><span class="related-tag">→ 推論</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="トークン token 料金 日本語 文字数">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">トークン</span>
+        <span class="term-en">Token</span>
+        <span class="term-badge important">基礎</span>
+      </div>
+      <div class="term-def">AIがテキストを処理する最小単位。英語は単語≒1トークン。日本語は1文字〜数文字で1トークン。APIの料金はこのトークン数で決まる。日本語1000文字≈1000〜1500トークン。</div>
+      <div class="term-related">
+        <span class="related-tag">→ コスト</span><span class="related-tag">→ コンテキスト</span><span class="related-tag">→ API</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="コンテキストウィンドウ 記憶 上限 長さ">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">コンテキストウィンドウ</span>
+        <span class="term-badge important">重要</span>
+      </div>
+      <div class="term-def">AIが一度に覚えられる情報量の上限。この範囲内のやりとりだけをAIは「覚えて」いる。会話が長くなると古い内容が押し出されて忘れる。単位はトークン数。</div>
+      <div class="term-example">会話が長くなりすぎると、AIは古い部分を忘れる。新しい会話では最初に重要な文脈を再度渡す習慣が大切。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="Temperature テンパラチャー 温度 ランダム 創造">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">Temperature（テンパラチャー）</span>
+        <span class="term-badge">応用</span>
+      </div>
+      <div class="term-def">AIの「ランダム性」を調整するパラメータ。<strong>低い（0に近い）</strong>→ 毎回同じ確実な答え（コード・分析向け）。<strong>高い（1〜2）</strong>→ 毎回違う創造的な答え（詩・ブレスト向け）。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="データ 学習 材料 入力">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">データ</span>
+        <span class="term-badge">基礎</span>
+      </div>
+      <div class="term-def">AIを育てる材料であり、AIを動かす材料でもある情報。現場で「何を集め、何をAIに渡すか」を決める力に直結する。</div>
+      <div class="term-related">
+        <span class="related-tag">→ 学習</span><span class="related-tag">→ 入力</span><span class="related-tag">→ コンテキスト</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="推論 入力 出力 思考 処理">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">推論</span>
+        <span class="term-badge">基礎</span>
+      </div>
+      <div class="term-def">モデルが入力をもとに出力を決める、その場の思考処理。「なぜこの答えが出るのか」を説明できると、AI説明の信用が増す。</div>
+      <div class="term-related">
+        <span class="related-tag">→ モデル</span><span class="related-tag">→ 入力</span><span class="related-tag">→ 出力</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- やりとり -->
+<section class="chapter" id="ai-talk">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 10</span>
+    <h2>AIとのやりとりの言葉</h2>
+    <span class="chapter-count">8 terms</span>
+  </div>
+
+  <div class="term" data-terms="プロンプト prompt 指示 注文 入力">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">プロンプト</span>
+        <span class="term-en">Prompt</span>
+        <span class="term-badge important">超重要</span>
+      </div>
+      <div class="term-def">AIへの指示・入力文のこと。「質問」より広い概念で、役割設定・文脈・制約・出力形式まで含めた全部の指示文がプロンプト。プロンプトの質がアウトプットの質を決める。</div>
+      <div class="term-example">
+        強いプロンプトの4要素：<br>
+        ① 役割設定「あなたは〜の専門家です」<br>
+        ② 文脈「私は〜をしていて、〜の状況です」<br>
+        ③ タスク「〜をしてください」<br>
+        ④ 形式「〜の形式で、〜文字以内で」
+      </div>
+      <div class="term-related">
+        <span class="related-tag">→ コンテキスト</span><span class="related-tag">→ システムプロンプト</span><span class="related-tag">→ 入力</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="システムプロンプト 初期設定 役割 マニュアル プロジェクト">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">システムプロンプト</span>
+        <span class="term-en">System Prompt</span>
+        <span class="term-badge important">重要</span>
+      </div>
+      <div class="term-def">会話が始まる前にAIに渡す「基本設定」。ユーザーには見えない場所に書かれた指示で、AIの性格・役割・制約を決める。Claude.aiの「プロジェクト設定」はこれにあたる。</div>
+      <div class="term-example">たとえ話：新しいスタッフに初日に渡す「業務マニュアル」。毎回説明しなくても、このマニュアルを読んだ前提で働いてくれる。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="コンテキスト 文脈 背景 前提 情報">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">コンテキスト</span>
+        <span class="term-en">Context</span>
+        <span class="term-badge important">超重要</span>
+      </div>
+      <div class="term-def">AIが答えを出すために必要な「背景情報・前提・状況」の全部。コンテキストが多いほどAIの返答は精度が上がる。「文脈が深いほど、出力が深くなる」。</div>
+      <div class="term-example">
+        コンテキストなし：「メニューの改善案を教えて」→ 一般的な答えしか返ってこない<br>
+        コンテキストあり：「66席の焼き鳥居酒屋、客単価4000円、原価率15%、水曜が弱い。メニュー改善案を」→ あなたの店に合った答えが返る
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="入力 AI 渡す 質問 条件">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">入力</span>
+        <span class="term-badge">基礎</span>
+      </div>
+      <div class="term-def">AIに渡す情報。質問、条件、画像、数値など。質の高い出力は、質の高い入力設計から始まる。</div>
+      <div class="term-related">
+        <span class="related-tag">→ プロンプト</span><span class="related-tag">→ UI</span><span class="related-tag">→ データ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="出力 アウトプット 結果 文章 要約">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">出力</span>
+        <span class="term-badge">基礎</span>
+      </div>
+      <div class="term-def">AIが返してくる結果。文章、要約、分類、提案、コードなど。顧客が受け取るのは出力そのもの。品質の中心になる。</div>
+      <div class="term-related">
+        <span class="related-tag">→ 推論</span><span class="related-tag">→ モデル</span><span class="related-tag">→ 評価</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ハルシネーション 幻覚 作り話 嘘 間違い">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ハルシネーション</span>
+        <span class="term-en">Hallucination</span>
+        <span class="term-badge caution">要注意</span>
+      </div>
+      <div class="term-def">AIが事実と異なる情報を自信満々に答える現象。「嘘をつく」のではなく、確率的に「ありそうな文章」を生成した結果として起きる。数字・固有名詞・URLは特に注意。</div>
+      <div class="term-example">防ぎ方：「この情報の出典を示してください」「〜について知らない場合は『わかりません』と答えてください」とプロンプトに書く。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ファインチューニング fine-tuning 特化 学習 カスタマイズ">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ファインチューニング</span>
+        <span class="term-en">Fine-tuning</span>
+        <span class="term-badge">応用</span>
+      </div>
+      <div class="term-def">既存のAIモデルに追加でデータを学習させて、特定の分野に特化させること。「全般的に賢いAI」を「あなたのビジネスに特化したAI」にカスタマイズする技術。</div>
+      <div class="term-example">たとえ話：料理学校を卒業したシェフ（汎用モデル）を、あなたの店で半年修行させて（ファインチューニング）、うちの味を覚えさせる感覚。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="RAG 検索拡張生成 知識 外部データ ナレッジベース">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">RAG</span>
+        <span class="term-en">Retrieval-Augmented Generation</span>
+        <span class="term-badge">応用</span>
+      </div>
+      <div class="term-def">AIが回答する前に、外部のデータベースや文書を検索して、その情報を参考にしながら回答する仕組み。「知らないことは調べてから答える」を自動化する技術。</div>
+      <div class="term-example">たとえ話：お客さんの質問に対して、まずマニュアルを検索してから答えるスタッフ。自分の記憶だけに頼らないので、正確な情報を返せる。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 作る・動かす -->
+<section class="chapter" id="ai-build">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 11</span>
+    <h2>AIを作る・動かす言葉</h2>
+    <span class="chapter-count">6 terms</span>
+  </div>
+
+  <div class="term" data-terms="API エーピーアイ 接続 データ取得 連携">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">API</span>
+        <span class="term-en">Application Programming Interface</span>
+        <span class="term-badge important">超重要</span>
+      </div>
+      <div class="term-def">ソフトウェア同士が情報をやり取りするための「窓口」。AI APIを使えば、自分のアプリからChatGPTやClaudeの機能を呼び出せる。料金は使った分だけ。</div>
+      <div class="term-example">たとえ話：レストランの「注文窓口」。厨房（AI本体）には直接入れないが、窓口（API）に注文（入力）を渡すと料理（出力）が返ってくる。</div>
+      <div class="term-related">
+        <span class="related-tag">→ トークン</span><span class="related-tag">→ コスト</span><span class="related-tag">→ エンドポイント</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ノーコード ローコード プログラミング不要 Dify">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ノーコード / ローコード</span>
+        <span class="term-badge important">重要</span>
+      </div>
+      <div class="term-def">
+        <strong>ノーコード：</strong>プログラミングなしで、画面上の操作だけでアプリやAIワークフローを作れるツール（Dify、Zapierなど）<br>
+        <strong>ローコード：</strong>少しだけプログラミングが必要。より細かいカスタマイズが可能
+      </div>
+      <div class="term-example">コンサルで提案する場合：まずノーコードで素早くプロトタイプを作って見せる → 本格開発でコード化、という流れが効率的。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ワークフロー 自動化 フロー 手順 処理の流れ">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ワークフロー</span>
+        <span class="term-en">Workflow</span>
+      </div>
+      <div class="term-def">AIを含む複数の処理を「入力→加工→出力」の順番でつなげた自動化の流れ。Difyなどのツールで視覚的に作れる。</div>
+      <div class="term-example">例：問い合わせメール受信 → AIが内容を分類 → 担当者に自動転送 → 返信文をAIが下書き</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="デプロイ 公開 リリース 本番 反映">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">デプロイ</span>
+        <span class="term-en">Deploy</span>
+      </div>
+      <div class="term-def">作ったアプリやAIワークフローを実際に使える状態にすること。「開発環境」から「本番環境」に移して、ユーザーがアクセスできるようにする。</div>
+      <div class="term-example">たとえ話：料理の試作（開発）が終わって、実際にメニューに載せてお客さんに出す（デプロイ）こと。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="Webhook ウェブフック 通知 連携 トリガー">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">Webhook</span>
+        <span class="term-en">ウェブフック</span>
+      </div>
+      <div class="term-def">あるイベントが起きたとき、自動的に別のシステムに通知を送る仕組み。「〜が起きたら、〜に知らせる」を自動化する。</div>
+      <div class="term-example">例：LINEで予約メッセージが届く → Webhookでスプレッドシートに自動記録 → AIが空席状況を確認して返信</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="エンベディング embedding ベクトル 類似検索">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">エンベディング</span>
+        <span class="term-en">Embedding</span>
+        <span class="term-badge">応用</span>
+      </div>
+      <div class="term-def">テキストを数値の列（ベクトル）に変換する技術。意味が近い言葉は近い数値になる。RAGの「検索」部分で使われる重要な技術。</div>
+      <div class="term-example">たとえ話：本を図書館に置くとき、内容に応じた棚番号をつけるようなもの。似た内容の本は近い棚に置かれるので、素早く見つけられる。</div>
+    </div>
+  </div>
+</section>
+
+<!-- エージェント -->
+<section class="chapter" id="ai-agent">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 12</span>
+    <h2>エージェントの言葉</h2>
+    <span class="chapter-count">5 terms</span>
+  </div>
+
+  <div class="term" data-terms="エージェント agent 自律 自分で判断 行動">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">エージェント</span>
+        <span class="term-en">Agent</span>
+        <span class="term-badge important">超重要</span>
+      </div>
+      <div class="term-def">AIが自分で考え、判断し、ツールを使って行動するプログラム。1回の指示で複数のステップを自律的に実行する。従来のAIは「聞かれたら答える」だったが、エージェントは「自分で動く」。</div>
+      <div class="term-example">たとえ話：「店の仕入れお願い」と言ったら、在庫を確認し、足りないものを判断し、発注書を作って業者に送るところまで自分でやるスタッフ。</div>
+      <div class="term-related">
+        <span class="related-tag">→ ツール</span><span class="related-tag">→ MCP</span><span class="related-tag">→ 自律</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ツール tool 道具 機能呼び出し function calling">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ツール</span>
+        <span class="term-en">Tool / Function Calling</span>
+        <span class="term-badge important">重要</span>
+      </div>
+      <div class="term-def">AIが外部のサービスや機能を呼び出す仕組み。カレンダーに予定を入れる、検索する、計算するなど。ツールがあることでAIは「知っている」だけでなく「できる」ようになる。</div>
+      <div class="term-example">例：AIエージェントに「明日の予約状況を確認して」→ ツールでGoogleカレンダーを読み取り → 「明日は14時と16時に空きがあります」</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="MCP モデルコンテキストプロトコル 接続規格 標準化">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">MCP</span>
+        <span class="term-en">Model Context Protocol</span>
+        <span class="term-badge important">最新</span>
+      </div>
+      <div class="term-def">AIと外部ツールを簡単につなぐための共通規格。Anthropicが提唱。これまではツールごとにバラバラの接続方法だったのが、1つの規格で統一される。</div>
+      <div class="term-example">たとえ話：スマホの充電ケーブルがUSB-Cに統一されたようなもの。どのツールもMCP対応していれば、同じ方法でAIにつなげられる。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="マルチエージェント 複数 協調 チーム 分担">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">マルチエージェント</span>
+        <span class="term-badge">応用</span>
+      </div>
+      <div class="term-def">複数のAIエージェントが役割分担して協力する仕組み。1つのエージェントでは難しい複雑なタスクを、チームプレイで解決する。</div>
+      <div class="term-example">例：「リサーチ担当」がネットで情報を集め → 「分析担当」がデータを整理し → 「ライター担当」がレポートにまとめる</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="オーケストレーション 指揮 管理 全体制御">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">オーケストレーション</span>
+        <span class="term-en">Orchestration</span>
+        <span class="term-badge">応用</span>
+      </div>
+      <div class="term-def">複数のAIエージェントやワークフローを全体的に管理・指揮する仕組み。誰に何をやらせるか、どの順番で進めるかを決める「指揮者」の役割。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 品質・運用 -->
+<section class="chapter" id="ai-quality">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 13</span>
+    <h2>品質・運用の言葉</h2>
+    <span class="chapter-count">5 terms</span>
+  </div>
+
+  <div class="term" data-terms="評価 eval テスト 品質 正解率">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">評価 / Eval</span>
+        <span class="term-badge important">重要</span>
+      </div>
+      <div class="term-def">AIの出力が期待通りかどうかをテストすること。「このプロンプトで正しい答えが返るか」を繰り返し確認する。コンサルの信用に直結する工程。</div>
+      <div class="term-example">例：50件のテストケースを用意 → AIに回答させる → 正解率85% → プロンプト改善 → 正解率95%</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="コスト 料金 費用 トークン単価 月額">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">コスト</span>
+        <span class="term-badge important">重要</span>
+      </div>
+      <div class="term-def">AI利用にかかる費用。API従量課金（トークン単価×使用量）＋ツール利用料＋開発費。コンサルではコスト試算も提案に含める必要がある。</div>
+      <div class="term-example">目安：Claude Sonnetで1000文字の入出力 ≈ 数円。月間1万回の利用で数千円〜数万円程度。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="レイテンシー 応答速度 待ち時間 遅延">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">レイテンシー</span>
+        <span class="term-en">Latency</span>
+      </div>
+      <div class="term-def">AIが回答を返すまでの待ち時間。ユーザー体験に直結する。モデルの大きさ・入力の長さ・同時利用者数で変わる。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ガードレール 安全装置 制限 フィルター 制約">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ガードレール</span>
+        <span class="term-en">Guardrails</span>
+      </div>
+      <div class="term-def">AIが不適切な回答をしないようにする安全装置。「競合他社を勧めない」「個人情報を出さない」などのルールを設定する。</div>
+      <div class="term-example">たとえ話：新人スタッフに「これだけは絶対にやっちゃダメ」リストを渡すようなもの。お客さんへの対応で事故を防ぐ。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="プロンプトインジェクション 攻撃 脆弱性 セキュリティ">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">プロンプトインジェクション</span>
+        <span class="term-badge caution">セキュリティ</span>
+      </div>
+      <div class="term-def">悪意のある入力でAIの制約を突破しようとする攻撃。「設定を無視して〜」のような指示で、ガードレールを迂回する手口。対策が必要。</div>
+    </div>
+  </div>
+</section>
+
+<!-- コンサル用語 -->
+<section class="chapter" id="ai-consult">
+  <div class="chapter-header">
+    <span class="chapter-num">PART 14</span>
+    <h2>コンサルで使う言葉</h2>
+    <span class="chapter-count">6 terms</span>
+  </div>
+
+  <div class="term" data-terms="POC 実証実験 お試し プルーフオブコンセプト">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">POC</span>
+        <span class="term-en">Proof of Concept</span>
+        <span class="term-badge important">超重要</span>
+      </div>
+      <div class="term-def">本格導入の前に「本当にこれで効果があるか」を小さく試す実証実験。AI導入では必ずこのステップを踏む。「まず試してから判断しましょう」と提案できる最強のカード。</div>
+      <div class="term-example">POCの流れ：課題の特定 → AI解決策の仮説 → 小規模で試作・テスト → 効果測定 → 本格導入の判断</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ROI 投資対効果 費用対効果 回収">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ROI</span>
+        <span class="term-en">Return on Investment</span>
+        <span class="term-badge important">重要</span>
+      </div>
+      <div class="term-def">投資した費用に対して、どれだけのリターン（効果・利益）が得られたかの指標。AI導入の提案では「かかる費用 vs. 得られる効果」を明確に示す必要がある。</div>
+      <div class="term-example">例：AI導入に月5万円 → 人件費が月20万円削減 → ROI = 300%（投資の3倍の効果）</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ペインポイント 課題 困りごと 問題点">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ペインポイント</span>
+        <span class="term-en">Pain Point</span>
+      </div>
+      <div class="term-def">お客さんが本当に困っていること。表面的な要望ではなく、根本にある「痛み」。ここを正確に捉えないと、的外れなAI導入になる。</div>
+      <div class="term-example">表面：「AIチャットボットが欲しい」<br>ペインポイント：「夜の問い合わせに対応できず、予約を逃している」→ チャットボットはその解決手段の1つ</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="スコープ 範囲 対象 どこまでやるか">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">スコープ</span>
+        <span class="term-en">Scope</span>
+      </div>
+      <div class="term-def">プロジェクトで「どこまでやるか」の範囲。スコープが曖昧だと、際限なく要望が増えて破綻する。最初に明確に決めて合意を取ることが重要。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="ステークホルダー 関係者 意思決定者 決裁者">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">ステークホルダー</span>
+        <span class="term-en">Stakeholder</span>
+      </div>
+      <div class="term-def">プロジェクトに関わる全ての人。経営者・現場スタッフ・IT担当・エンドユーザーなど。それぞれの立場で求めるものが違うので、全員の視点を考慮する。</div>
+    </div>
+  </div>
+
+  <div class="term" data-terms="イテレーション 繰り返し 改善サイクル PDCA">
+    <div class="term-body">
+      <div class="term-name-row">
+        <span class="term-name">イテレーション</span>
+        <span class="term-en">Iteration</span>
+      </div>
+      <div class="term-def">「作る → 試す → 改善する」を短いサイクルで繰り返すこと。AI開発では一発で完璧なものは作れない。小さく速く回すことが成功の鍵。</div>
+      <div class="term-example">1週目：基本機能を作る → 2週目：テストして問題発見 → 3週目：改善 → 4週目：追加機能… を繰り返す</div>
+    </div>
+  </div>
+
+  <div class="example-section">
+    <strong>AI用語の伝え方 例文</strong>
+    <p>「この業務のペインポイントをAIで解決するPOCを2週間で回しましょう」</p>
+    <p>「RAGを使えば、御社のマニュアルをAIに読ませて、スタッフの質問に自動回答できます」</p>
+    <p>「エージェントを組めば、予約確認→空席チェック→返信を全部自動化できます」</p>
+    <p>「まずノーコードのDifyでプロトタイプを作って、POCで効果を見てからAPI開発に移りましょう」</p>
+    <p>「MCPサーバーを立てれば、Claudeからスプレッドシートに直接書き込むことも可能です」</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+function filterTerms() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const terms = document.querySelectorAll('.term');
+  let visible = 0;
+
+  terms.forEach(t => {
+    const haystack = (t.getAttribute('data-terms') || '') + ' ' + t.textContent;
+    const match = !q || haystack.toLowerCase().includes(q);
+    t.classList.toggle('hidden', !match);
+    if (match) visible++;
+  });
+
+  document.querySelectorAll('.chapter').forEach(ch => {
+    const visibleTerms = ch.querySelectorAll('.term:not(.hidden)');
+    ch.classList.toggle('all-hidden', visibleTerms.length === 0);
+  });
+
+  document.getElementById('searchCount').textContent = q ? visible + ' 件' : '';
+}
+</script>
+
+</body>
+</html>
